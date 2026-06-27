@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine à Langue - Prof. Mohamed EL KHOUMSSI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-grid">
+            <div class="logo-box">
+                <h1>Machine à Langue</h1>
+                <p>E-Learning & Ingénierie Pédagogique</p>
+            </div>
+            <div class="prof-card">
+                <div class="prof-icon">👨‍🏫</div>
+                <div>
+                    <strong>Prof. Mohamed EL KHOUMSSI</strong>
+                    <p>Enseignement Secondaire Qualifiant</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="doc-reference">
+        <div class="container ref-flex">
+            <span>📋 <strong>Document de référence :</strong> orientations pédagogiques 2007.pdf</span>
+            <span class="badge">Ministère de l'Éducation Nationale</span>
+        </div>
+    </section>
+
+    <main class="container main-layout">
+        <aside class="sidebar">
+            <h3>🗂️ Niveaux Scolaires</h3>
+            <nav class="level-nav">
+                <button class="nav-btn active" onclick="switchLevel('tc')">🌀 Tronc Commun</button>
+                <button class="nav-btn" onclick="switchLevel('1bac')">🎓 1ère Année Bac</button>
+                <button class="nav-btn" onclick="switchLevel('2bac')">🦁 2ème Année Bac</button>
+            </nav>
+
+            <div class="profile-box">
+                <h4>🎯 Profil de Sortie Visé</h4>
+                <ul>
+                    <li>🗣️ Recevoir & produire de l'oral</li>
+                    <li>✍️ Recevoir & produire de l'écrit</li>
+                    <li>🧭 Travailler en autonomie</li>
+                </ul>
+            </div>
+        </aside>
+
+        <section class="content-panel">
+            <div id="level-tc" class="level-section active">
+                <h2>Progression Pédagogique : Tronc Commun</h2>
+                <p class="subtitle-section">Mise à niveau, consolidation des acquis et approche par projet.</p>
+                <div class="grid-modules">
+                    <div class="module-card">
+                        <span class="mod-number">Module 1</span>
+                        <h3>Typologie Textuelle</h3>
+                        <p>Étude des discours : narratif, descriptif, argumentatif et prescriptif.</p>
+                    </div>
+                    <div class="module-card">
+                        <span class="mod-number">Module 2</span>
+                        <h3>La Nouvelle Réaliste</h3>
+                        <p>Œuvres au choix : <em>« La ficelle »</em> ou <em>« Aux champs »</em> de Maupassant.</p>
+                    </div>
+                    <div class="module-card">
+                        <span class="mod-number">Module 3</span>
+                        <h3>La Nouvelle Fantastique</h3>
+                        <p>Œuvres au choix : <em>« La Vénus d'Ille »</em> ou <em>« Le chevalier double »</em>.</p>
+                    </div>
+                    <div class="module-card">
+                        <span class="mod-number">Module 4</span>
+                        <h3>Le Théâtre (La Comédie)</h3>
+                        <p>Étude de l'œuvre intégrale : <em>« Le bourgeois gentilhomme »</em> de Molière.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="level-1bac" class="level-section">
+                <h2>Progression Pédagogique : 1ère Année Baccalauréat</h2>
+                <p class="subtitle-section">Analyse du récit de vie, de la perspective argumentative et de la tragédie.</p>
+                <div class="grid-modules">
+                    <div class="module-card bac-card">
+                        <span class="mod-number">Module 1</span>
+                        <h3>Un Roman Autobiographique</h3>
+                        <p><strong>« La Boîte à Merveilles »</strong> d'Ahmed Sefrioui. Étude de l'énonciation.</p>
+                    </div>
+                    <div class="module-card bac-card">
+                        <span class="mod-number">Module 2</span>
+                        <h3>Un Roman de Science-Fiction</h3>
+                        <p><strong>« La Planète des Singes »</strong> de Pierre Boulle.</p>
+                    </div>
+                    <div class="module-card bac-card">
+                        <span class="mod-number">Module 3</span>
+                        <h3>Un Roman à Thèse</h3>
+                        <p><strong>« Le Dernier Jour d'un Condamné »</strong> de Victor Hugo. Contre la peine de mort.</p>
+                    </div>
+                    <div class="module-card bac-card">
+                        <span class="mod-number">Module 4</span>
+                        <h3>Une Tragédie Moderne</h3>
+                        <p><strong>« Antigone »</strong> de Jean Anouilh. Étude de la fatalité tragique.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="level-2bac" class="level-section">
+                <h2>Progression Pédagogique : 2ème Année Baccalauréat</h2>
+                <p class="subtitle-section">Développement de l'esprit critique et de la philosophie des Lumières.</p>
+                <div class="grid-modules">
+                    <div class="module-card bac2-card">
+                        <span class="mod-number">Module 1</span>
+                        <h3>Un Conte Philosophique</h3>
+                        <p><strong>« Candide »</strong> de Voltaire. Analyse de l'ironie et de la satire.</p>
+                    </div>
+                    <div class="module-card bac2-card">
+                        <span class="mod-number">Module 2</span>
+                        <h3>Un Roman Maghrébin</h3>
+                        <p><strong>« Il était une fois un vieux couple heureux »</strong> de Mohammed Khaïr-Eddine.</p>
+                    </div>
+                    <div class="module-card bac2-card">
+                        <span class="mod-number">Module 3</span>
+                        <h3>Un Roman Réaliste</h3>
+                        <p><strong>« Le Père Goriot »</strong> d'Honoré de Balzac. Analyse des types sociaux.</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="evaluation-panel">
+                <div class="eval-header">
+                    <h3>⚡ Dispositif d'Évaluation Formative Continu</h3>
+                    <p>Conforme aux exigences d'identification des écarts et de remédiation (OP 2007).</p>
+                </div>
+                
+                <div class="eval-selectors">
+                    <label for="quiz-select">Choisissez un module d'évaluation :</label>
+                    <div class="select-row">
+                        <select id="quiz-select">
+                            <option value="op_valeurs">Général - Entrée par les valeurs et compétences</option>
+                            <option value="tc_typologie">Tronc Commun - Marques du discours argumentatif</option>
+                            <option value="1bac_boite">1ère Bac - Énonciation dans La Boîte à Merveilles</option>
+                            <option value="1bac_hugo">1ère Bac - Stratégies argumentatives (Victor Hugo)</option>
+                            <option value="2bac_candide">2ème Bac - Ironie et Satire chez Voltaire</option>
+                        </select>
+                        <button class="btn-eval" onclick="generateQuiz()">Générer l'évaluation</button>
+                    </div>
+                </div>
+
+                <div id="quiz-display-container" class="quiz-display hidden"></div>
+                <div id="quiz-feedback-box" class="feedback-box hidden"></div>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p><strong>Machine à Langue</strong> — Plateforme conçue d'après les directives du document <em>orientations pédagogiques 2007.pdf</em>.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+function switchLevel(levelId) {
+    const sections = document.querySelectorAll('.level-section');
+    sections.forEach(sec => sec.classList.remove('active'));
+
+    const buttons = document.querySelectorAll('.nav-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+    document.getElementById('level-' + levelId).classList.add('active');
+    event.currentTarget.classList.add('active');
+}
+
+const pedagogicalQuizData = {
+    op_valeurs: {
+        question: "Selon Philippe Perrenoud cité dans les Orientations Pédagogiques, qu'est-ce qu'une compétence ?",
+        options: [
+            "Une simple accumulation de savoirs théoriques décontextualisés.",
+            "Une capacité d'agir efficacement dans un type défini de situations, qui s'appuie sur des connaissances mais ne s'y réduit pas.",
+            "L'aptitude exclusive à traduire des textes littéraires anciens.",
+            "Un exercice répétitif d'évaluation sommative de fin d'année."
+        ],
+        correct: 1,
+        explanation: "Correct ! Les OP 2007 s'appuient sur cette définition pour placer l'apprenant au centre de l'action didactique."
+    },
+    tc_typologie: {
+        question: "Quels sont les procédés argumentatifs privilégiés identifiés dans le module de mise à niveau du Tronc Commun ?",
+        options: [
+            "Les didascalies, le quiproquo et la caricature.",
+            "Les repères spatio-temporels du récit fantastique.",
+            "L'accord ou le désaccord, la thèse, l'antithèse, le circuit argumentatif et les modalisateurs.",
+            "L'expansion nominale et la subordonnée relative descriptive."
+        ],
+        correct: 2,
+        explanation: "Exact ! Ces éléments constituent l'initiation réglementaire au raisonnement argumentatif."
+    },
+    1bac_boite: {
+        question: "Dans l'étude de 'La Boîte à Merveilles' (1ère Bac), sur quoi repose la structure de l'énonciation ?",
+        options: [
+            "Sur une double énonciation théâtrale complexe.",
+            "Sur le double registre du 'Je' impliquant le point de vue du narrateur adulte et du narrateur enfant.",
+            "Sur une narration exclusivement coupée de la situation d'énonciation.",
+            "Sur un discours prescriptif d'ordre et de conseil."
+        ],
+        correct: 1,
+        explanation: "Félicitations ! L'écriture autobiographique fait coexister le regard de l'adulte et le vécu de l'enfant."
+    },
+    1bac_hugo: {
+        question: "Dans 'Le Dernier Jour d'un Condamné', sous quel angle discursif le texte littéraire est-il étudié ?",
+        options: [
+            "Comme un simple passe-temps satirique.",
+            "Comme un récit de science-fiction.",
+            "Comme un récit argumentatif fonctionnant comme un plaidoyer et un réquisitoire contre la peine de mort.",
+            "Comme une comédie-ballet."
+        ],
+        correct: 2,
+        explanation: "Parfait ! L'œuvre de Victor Hugo sert de support pour analyser un plaidoyer."
+    },
+    2bac_candide: {
+        question: "Dans le programme de 2ème Bac, quels sont les procédés d'écriture majeurs à analyser dans 'Candide' ?",
+        options: [
+            "La description valorisante de la vie rurale.",
+            "Le monologue intérieur tragique.",
+            "La satire, l'ironie, l'humour, la dérision et le comique de mots.",
+            "Les règles strictes de la tragédie classique."
+        ],
+        correct: 2,
+        explanation: "Excellent ! L'analyse vise à faire maîtriser la structure ironique propre au conte philosophique."
+    }
+};
+
+function generateQuiz() {
+    const selectedKey = document.getElementById('quiz-select').value;
+    const item = pedagogicalQuizData[selectedKey];
+    
+    const container = document.getElementById('quiz-display-container');
+    const feedbackBox = document.getElementById('quiz-feedback-box');
+    
+    feedbackBox.classList.add('hidden');
+    container.classList.remove('hidden');
+    
+    container.innerHTML = `
+        <div class="question-text">❓ ${item.question}</div>
+        <div class="radio-group">
+            ${item.options.map((option, idx) => `
+                <label>
+                    <input type="radio" name="pedagogical-radio" value="${idx}"> ${option}
+                </label>
+            `).join('')}
+        </div>
+        <button class="btn-eval" onclick="evaluateUserAnswer('${selectedKey}')">Soumettre pour remédiation</button>
+    `;
+}
+
+function evaluateUserAnswer(key) {
+    const item = pedagogicalQuizData[key];
+    const checkedRadio = document.querySelector('input[name="pedagogical-radio"]:checked');
+    const feedbackBox = document.getElementById('quiz-feedback-box');
+    
+    if (!checkedRadio) {
+        alert("Veuillez cocher une proposition.");
+        return;
+    }
+    
+    const answerIndex = parseInt(checkedRadio.value);
+    feedbackBox.classList.remove('hidden', 'correct', 'incorrect');
+    
+    if (answerIndex === item.correct) {
+        feedbackBox.classList.add('correct');
+        feedbackBox.innerHTML = `🎯 Compétence validée ! <br><small>${item.explanation}</small>`;
+    } else {
+        feedbackBox.classList.add('incorrect');
+        feedbackBox.innerHTML = `❌ Écart détecté. Réanalysez les indices textuels du module.`;
+    }
+}
